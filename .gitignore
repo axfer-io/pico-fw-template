@@ -1,1 +1,9 @@
+# Build artifacts
 build/
+
+# Clangd
+compile_commands.json
+.cache/
+
+# Local AI tooling
+.claude/
