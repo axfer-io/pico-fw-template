@@ -33,9 +33,12 @@ set(PICO_FLASH_SCRIPT "$ENV{HOME}/pico/tools/flash.sh")
 
 if(EXISTS "${PICO_FLASH_SCRIPT}")
     add_custom_target(flash
-        COMMAND ${PICO_FLASH_SCRIPT} $<TARGET_FILE:${FW_NAME}>
+        COMMAND "${PICO_FLASH_SCRIPT}"
+                "$<TARGET_FILE:${FW_NAME}>"
+                "${PICO_PLATFORM}"
         DEPENDS ${FW_NAME}
         USES_TERMINAL
+        VERBATIM
     )
 else()
     message(WARNING "flash target disabled: no flash script at ${PICO_FLASH_SCRIPT}")
